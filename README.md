@@ -40,7 +40,7 @@ python -m http.server 8199
 # 然后浏览器打开 http://127.0.0.1:8199/
 ```
 
-手机：把整个目录传到手机，或用同一 WiFi 访问电脑的 `http://<内网IP>:8199/`。iOS Safari 可「添加到主屏幕」，当作 App 用。
+手机：把整个目录传到手机，或用同一 WiFi 访问电脑的 `http://<内网IP>:8199/`。**iOS Safari / Android Chrome 打开后点「添加到主屏幕」，就是独立图标、全屏运行的 App**（已配好 PWA manifest 与图标）。
 
 ## 部署到 GitHub Pages
 
@@ -52,10 +52,14 @@ python -m http.server 8199
 ## 文件
 
 ```
-index.html      页面结构
-style.css       样式（含深色模式）
-app.js          全部逻辑（约 730 行原生 JS）
-questions.js    题库数据 window.BPQ = {meta, list}
+index.html          页面结构
+style.css           样式（含深色模式）
+app.js              全部逻辑（约 730 行原生 JS）
+questions.js        题库数据 window.BPQ = {meta, list}
+manifest.webmanifest  PWA 配置（添加到主屏幕用）
+icon-192.png        图标
+icon-512.png        图标
+apple-touch-icon.png  iOS 主屏图标
 ```
 
 题库条目结构：
