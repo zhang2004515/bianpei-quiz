@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<meta name="description" content="变配电运行值班员考试题库，收录 800 题（单选 300 / 多选 100 / 判断 300 / 填空 90 / 简答 10），支持顺序练习、随机练习、模拟考试、错题本、收藏与统计。离线可用。">
+<meta property="og:title" content="变配电运行值班员题库 · 刷题">
+<meta property="og:description" content="800 道变配电运行值班员考试题，顺序练、随机练、模拟考、错题本，手机上就能刷。">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<title>变配电运行值班员题库 · 刷题</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="booting"><div class="spinner"></div><p>正在加载题库…</p><span>共 800 题，弱网下请稍等</span></div>
+<div id="app">
+
+  <!-- ================= 首页 ================= -->
+  <section class="view" id="view-home">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">变配电运行值班员 · 考试题库</div>
+          <h1>变配电运行值班员题库</h1>
+        </div>
+        <button class="icon-btn" id="btn-theme" title="切换主题">◐</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><b id="stat-total">0</b><span>总题量</span></div>
+        <div class="hs"><b id="stat-done">0</b><span>已练题</span></div>
+        <div class="hs"><b id="stat-rate">—</b><span>正确率</span></div>
+        <div class="hs"><b id="stat-wrong">0</b><span>错题</span></div>
+      </div>
+    </header>
+
+    <main class="pad">
+      <div class="grid">
+        <button class="mode-card mode-primary" data-go="seq">
+          <span class="mc-icon">▶</span>
+          <span class="mc-title">顺序练习</span>
+          <span class="mc-sub">按题库原序，逐题精练</span>
+        </button>
+        <button class="mode-card" data-go="rand">
+          <span class="mc-icon">⤨</span>
+          <span class="mc-title">随机练习</span>
+          <span class="mc-sub">打乱顺序，检验记忆</span>
+        </button>
+        <button class="mode-card" data-go="exam">
+          <span class="mc-icon">◷</span>
+          <span class="mc-title">模拟考试</span>
+          <span class="mc-sub">限时答题，交卷评分</span>
+        </button>
+        <button class="mode-card" data-go="wrong">
+          <span class="mc-icon">✗</span>
+          <span class="mc-title">错题本</span>
+          <span class="mc-sub"><i id="wrong-badge">0</i> 道待攻克</span>
+        </button>
+      </div>
+
+      <h2 class="sec-title">题库构成</h2>
+      <div class="type-list" id="type-list"></div>
+
+      <div class="row-btns">
+        <button class="ghost-btn" data-go="fav">★ 收藏夹 (<span id="fav-count">0</span>)</button>
+        <button class="ghost-btn" data-go="stats">练习统计</button>
+        <button class="ghost-btn" data-go="settings">设置</button>
+      </div>
+
+      <p class="foot-note">题库来源《变配电运行值班员考试题库》，共 <b id="foot-total">0</b> 题。含单选、多选、判断、填空、简答五类，答案以原题库为准。</p>
+    </main>
+  </section>
+
+  <!-- ================= 练习 ================= -->
+  <section class="view" id="view-practice">
+    <header class="topbar">
+      <button class="icon-btn" data-back>‹</button>
+      <div class="topbar-mid">
+        <div class="tb-title" id="p-title">练习</div>
+        <div class="tb-sub" id="p-sub">—</div>
+      </div>
+      <button class="icon-btn" id="p-fav" title="收藏">☆</button>
+    </header>
+    <div class="progress"><div class="progress-in" id="p-progress"></div></div>
+
+    <main class="pad q-wrap">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="tag" id="p-type">单选</span>
+          <span class="q-no" id="p-no">第 1 题</span>
+          <span class="q-page" id="p-page"></span>
+        </div>
+        <div class="q-stem" id="p-stem"></div>
+        <div class="opts" id="p-opts"></div>
+        <div class="verdict" id="p-verdict" hidden>
+          <div class="verdict-line"><span id="p-result"></span><span class="ans" id="p-answer"></span></div>
+          <div class="verdict-note" id="p-note"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="actionbar">
+      <button class="sheet-btn" id="p-sheet" title="答题卡">▦</button>
+      <button class="nav-btn" id="p-prev">上一题</button>
+      <button class="nav-btn primary" id="p-next">下一题</button>
+    </footer>
+  </section>
+
+  <!-- ================= 模拟考试配置 ================= -->
+  <section class="view" id="view-exam">
+    <header class="topbar">
+      <button class="icon-btn" data-back>‹</button>
+      <div class="topbar-mid"><div class="tb-title">模拟考试</div></div>
+      <span style="width:38px"></span>
+    </header>
+    <main class="pad">
+      <div class="card">
+        <h3 class="card-title">组卷设置</h3>
+        <label class="field">
+          <span>单选题</span>
+          <input type="number" id="cfg-single" min="0" max="300" value="50">
+        </label>
+        <label class="field">
+          <span>多选题</span>
+          <input type="number" id="cfg-multi" min="0" max="100" value="20">
+        </label>
+        <label class="field">
+          <span>判断题</span>
+          <input type="number" id="cfg-judge" min="0" max="300" value="30">
+        </label>
+        <label class="field">
+          <span>考试时长（分钟）</span>
+          <input type="number" id="cfg-min" min="5" max="180" value="60">
+        </label>
+        <div class="presets">
+          <button class="chip" data-preset="50,20,30,60">常规卷 100题/60分钟</button>
+          <button class="chip" data-preset="20,10,10,30">小测验 40题/30分钟</button>
+          <button class="chip" data-preset="100,40,60,120">冲刺卷 200题/120分钟</button>
+        </div>
+      </div>
+      <button class="big-btn" id="btn-start-exam">开始考试</button>
+      <p class="hint">说明：多选、少选、错选均不得分；交卷后给出得分与逐题回顾。</p>
+    </main>
+  </section>
+
+  <!-- ================= 考试答题 ================= -->
+  <section class="view" id="view-taking">
+    <header class="topbar exam-top">
+      <button class="icon-btn" id="t-quit" title="退出">‹</button>
+      <div class="topbar-mid">
+        <div class="tb-title" id="t-clock">60:00</div>
+        <div class="tb-sub" id="t-count">已答 0/100</div>
+      </div>
+      <button class="sheet-btn" id="t-sheet" title="答题卡">▦</button>
+    </header>
+    <div class="progress"><div class="progress-in" id="t-progress"></div></div>
+    <main class="pad q-wrap">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="tag" id="t-type">单选</span>
+          <span class="q-no" id="t-no">第 1 题</span>
+          <span class="q-page" id="t-page"></span>
+        </div>
+        <div class="q-stem" id="t-stem"></div>
+        <div class="opts" id="t-opts"></div>
+      </div>
+    </main>
+    <footer class="actionbar">
+      <button class="nav-btn" id="t-prev">上一题</button>
+      <button class="nav-btn primary" id="t-next">下一题</button>
+    </footer>
+  </section>
+
+  <!-- ================= 考试成绩 ================= -->
+  <section class="view" id="view-result">
+    <header class="topbar">
+      <button class="icon-btn" id="r-back">‹</button>
+      <div class="topbar-mid"><div class="tb-title">考试成绩</div></div>
+      <span style="width:38px"></span>
+    </header>
+    <main class="pad">
+      <div class="score-card">
+        <div class="score-ring" id="r-ring"><span id="r-score">0</span><small>分</small></div>
+        <div class="score-meta" id="r-meta"></div>
+      </div>
+      <div class="card" id="r-breakdown"></div>
+      <div class="row-btns">
+        <button class="ghost-btn" id="r-review">回顾错题</button>
+        <button class="ghost-btn" id="r-again">再考一次</button>
+      </div>
+      <div id="r-list"></div>
+    </main>
+  </section>
+
+  <!-- ================= 列表页（错题/收藏/题型） ================= -->
+  <section class="view" id="view-list">
+    <header class="topbar">
+      <button class="icon-btn" data-back>‹</button>
+      <div class="topbar-mid">
+        <div class="tb-title" id="l-title">列表</div>
+        <div class="tb-sub" id="l-sub"></div>
+      </div>
+      <span style="width:38px"></span>
+    </header>
+    <main class="pad">
+      <div class="list-tools" id="l-tools">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="wrong">错题</button>
+        <button class="chip" data-filter="unseen">未做</button>
+        <button class="chip" data-filter="fav">收藏</button>
+      </div>
+      <div id="l-items" class="list"></div>
+      <div class="list-end" id="l-end" hidden>没有更多了</div>
+    </main>
+  </section>
+
+  <!-- ================= 统计 ================= -->
+  <section class="view" id="view-stats">
+    <header class="topbar">
+      <button class="icon-btn" data-back>‹</button>
+      <div class="topbar-mid"><div class="tb-title">练习统计</div></div>
+      <span style="width:38px"></span>
+    </header>
+    <main class="pad">
+      <div class="card">
+        <h3 class="card-title">整体进度</h3>
+        <div class="big-ring"><div class="big-ring-in" id="s-ring"></div></div>
+        <div class="stat-lines" id="s-lines"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">各题型掌握度</h3>
+        <div id="s-types"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">近 7 天练习量</h3>
+        <div class="bars" id="s-bars"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= 设置 ================= -->
+  <section class="view" id="view-settings">
+    <header class="topbar">
+      <button class="icon-btn" data-back>‹</button>
+      <div class="topbar-mid"><div class="tb-title">设置</div></div>
+      <span style="width:38px"></span>
+    </header>
+    <main class="pad">
+      <div class="card">
+        <h3 class="card-title">显示</h3>
+        <div class="seg" id="seg-theme">
+          <button data-theme="auto">跟随系统</button>
+          <button data-theme="light">浅色</button>
+          <button data-theme="dark">深色</button>
+        </div>
+        <div class="field-slider">
+          <span>正文字号</span>
+          <input type="range" id="font-range" min="15" max="23" step="1" value="18">
+          <b id="font-val">18</b>
+        </div>
+        <label class="switch-row">
+          <span>答完立即显示答案</span>
+          <input type="checkbox" id="set-instant" checked>
+        </label>
+        <label class="switch-row">
+          <span>答对后自动下一题</span>
+          <input type="checkbox" id="set-auto">
+        </label>
+      </div>
+      <div class="card">
+        <h3 class="card-title">数据</h3>
+        <p class="hint">练习记录保存在本机浏览器中（localStorage），换设备不会同步。</p>
+        <div class="row-btns">
+          <button class="ghost-btn" id="btn-export">导出进度</button>
+          <button class="ghost-btn danger" id="btn-reset">清空练习记录</button>
+        </div>
+      </div>
+      <p class="foot-note">题库：变配电运行值班员考试题库 · 共 <span id="set-total"></span> 题<br>本工具仅用于学习练习，答案以原题库为准。</p>
+    </main>
+  </section>
+
+  <!-- ================= 答题卡抽屉 ================= -->
+  <div class="sheet-mask" id="sheet-mask" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <b id="sheet-title">答题卡</b>
+        <span id="sheet-legend"></span>
+        <button class="icon-btn" id="sheet-close">✕</button>
+      </div>
+      <div class="sheet-grid" id="sheet-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+<script>
+
+</script>
+</body>
+</html>
